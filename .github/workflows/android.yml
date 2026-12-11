@@ -15,6 +15,10 @@ jobs:
       - run: npm install
       - run: node test/sim.js
       - run: npx cap add android
+      - name: App icon
+        run: |
+          cp -r icons/res/* android/app/src/main/res/
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
       - name: Landscape only
         run: sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
       - name: Vibration permission
